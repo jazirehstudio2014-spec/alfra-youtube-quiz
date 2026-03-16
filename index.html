@@ -1,1 +1,451 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alfra YouTube Quiz</title>
+</head>
+<body>
 
+<div class="yt-test" data-cta="https://alfrasvenska.se/produkter" data-moretests="https://alfrasvenska.se/alla-yt-quiz" id="alfra-yt-page">
+	<style>
+		:root {
+			--brand: #E65652;
+			--ink: #222;
+			--muted: #6b7280;
+			--panel-bg: #F4EEE9;
+			--opt-bg: #EFE8E2;
+			--correct: #2e7d32;
+			--wrong: #b91c1c;
+		}
+		
+		#alfra-yt-page .wrap {
+			max-width: 1000px;
+			margin: 24px auto;
+			padding: 16px;
+		}
+		
+		#alfra-yt-page .panel {
+			background: var(--panel-bg);
+			border: 1px solid #eadfd5;
+			border-radius: 18px;
+			box-shadow: 0 6px 22px rgba(0, 0, 0, .06);
+			padding: 18px;
+		}
+		
+		#alfra-yt-page h1 {
+			margin: 0 0 8px;
+		}
+		
+		#alfra-yt-page h5 {
+			margin: 0 0 .5rem;
+			font-weight: 600;
+			color: var(--ink);
+		}
+		
+		#alfra-yt-page .meta {
+			display: flex;
+			gap: 8px;
+			flex-wrap: wrap;
+			margin: .25rem 0 1rem;
+		}
+		
+		#alfra-yt-page .chip {
+			display: inline-block;
+			padding: .25rem .55rem;
+			border-radius: 999px;
+			background: #fff;
+			border: 1px solid #e7ddd4;
+			font-size: .85rem;
+			color: #444;
+		}
+		
+		#alfra-yt-page .player-wrap {
+			position: static;
+			z-index: auto;
+			background: var(--panel-bg);
+			border-bottom: 1px solid #eadfd5;
+			margin: 0 0 1rem;
+			padding-bottom: 1rem;
+		}
+		
+		#alfra-yt-page .player iframe {
+			width: 100%;
+			border: 0;
+			border-radius: 12px;
+			height: 260px;
+			max-height: 60vh;
+		}
+		
+		#alfra-yt-page .q {
+			background: var(--panel-bg);
+			border: 1px solid #eee;
+			border-radius: 14px;
+			padding: 12px;
+			margin: 10px 0;
+		}
+		
+		#alfra-yt-page .q h3 {
+			margin: .2rem 0 .6rem;
+			font-size: 1.02rem;
+			color: var(--ink);
+		}
+		
+		#alfra-yt-page .opts {
+			display: grid;
+			gap: .35rem;
+		}
+		
+		#alfra-yt-page .opts label {
+			display: flex;
+			align-items: flex-start;
+			gap: .5rem;
+			background: var(--opt-bg);
+			border: 1px solid #e7ddd4;
+			border-radius: 12px;
+			padding: .55rem .7rem;
+			cursor: pointer;
+		}
+		
+		#alfra-yt-page .opts input[type=radio] {
+			margin-top: .2rem;
+			accent-color: var(--brand);
+		}
+		
+		#alfra-yt-page .opts label.correct {
+			border-color: var(--correct);
+			background: rgba(46, 125, 50, .08);
+			color: var(--correct);
+			font-weight: 600;
+		}
+		
+		#alfra-yt-page .opts label.wrong {
+			border-color: var(--wrong);
+			background: rgba(185, 28, 28, .08);
+			color: var(--wrong);
+			font-weight: 600;
+		}
+		
+		#alfra-yt-page .feedback {
+			font-size: .9rem;
+			line-height: 1.4;
+			margin-top: .6rem;
+			color: var(--muted);
+			font-weight: 500;
+		}
+		
+		#alfra-yt-page .feedback .ans-correct {
+			color: var(--correct);
+			font-weight: 700;
+		}
+		
+		#alfra-yt-page .feedback .ans-wrong {
+			color: var(--wrong);
+			font-weight: 700;
+		}
+		
+		#alfra-yt-page .actions {
+			margin-top: 12px;
+			display: flex;
+			gap: .6rem;
+			flex-wrap: wrap;
+		}
+		
+		#alfra-yt-page .btn {
+			display: inline-block;
+			padding: .9rem 1.1rem;
+			border-radius: 14px;
+			border: 1px solid var(--brand);
+			background: var(--brand);
+			color: #fff;
+			text-decoration: none;
+			font-weight: 700;
+			cursor: pointer;
+		}
+		
+		#alfra-yt-page .btn--ghost {
+			background: #fff;
+			color: var(--brand);
+		}
+		
+		#alfra-yt-page #resultBox {
+			display: none;
+			margin-top: 18px;
+			padding: 16px;
+			border-radius: 16px;
+			background: #fff;
+			border: 1px solid #eee;
+			box-shadow: 0 6px 16px rgba(0, 0, 0, .05);
+		}
+		
+		#alfra-yt-page #resultBox.show {
+			display: block;
+		}
+		
+		#alfra-yt-page #resultBox h2 span {
+			color: var(--brand);
+		}
+		
+		#alfra-yt-page #resultBox .motivation {
+			margin: .25rem 0 .5rem;
+			font-weight: 600;
+			color: var(--ink);
+		}
+		
+		#alfra-yt-page #resultBox .r-actions {
+			display: flex;
+			gap: .6rem;
+			flex-wrap: wrap;
+			margin-top: .9rem;
+		}
+		
+		#alfra-yt-page .r-btn {
+			display: inline-block;
+			padding: .7rem .9rem;
+			border-radius: 12px;
+			font-weight: 700;
+			text-decoration: none;
+			border: 1px solid var(--brand);
+		}
+		
+		#alfra-yt-page .r-btn--ghost {
+			background: #fff;
+			color: var(--brand);
+		}
+		
+		#alfra-yt-page .r-btn--primary {
+			background: var(--brand);
+			color: #fff;
+		}
+
+    .alfra-modal {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+    }
+
+    .alfra-modal.show {
+      display: flex;
+    }
+
+    .alfra-modal__backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,.45);
+    }
+
+    .alfra-modal__dialog {
+      position: relative;
+      background: #fff;
+      width: min(92vw, 560px);
+      border-radius: 18px;
+      padding: 20px;
+      z-index: 2;
+      box-shadow: 0 20px 50px rgba(0,0,0,.2);
+    }
+
+    .alfra-modal__close {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      border: 0;
+      background: transparent;
+      font-size: 28px;
+      cursor: pointer;
+    }
+
+    .alfra-btn {
+      display: inline-block;
+      padding: .8rem 1rem;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 700;
+      border: 1px solid var(--brand);
+    }
+
+    .alfra-btn--primary {
+      background: var(--brand);
+      color: #fff;
+    }
+
+    .alfra-btn--ghost {
+      background: #fff;
+      color: var(--brand);
+    }
+
+    .alfra-modal__footer {
+      display: flex;
+      gap: .75rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+	</style>
+
+	<div class="wrap">
+		<div class="panel" lang="sv">
+			<div class="player-wrap">
+				<h1 style="display:none;">Lär dig svenska genom video – Hörförståelse och quiz (gratis)</h1>
+				<h5>Hur man bakar bröd – Anna &amp; Maria</h5>
+				<div class="player">
+          <iframe src="https://www.youtube.com/embed/vVxuc29vq5Y?rel=0&amp;modestbranding=1&amp;playsinline=1" title="Hur man bakar bröd – Anna &amp; Maria" allowfullscreen></iframe>
+        </div>
+				<p><em>Titta på videon och svara på frågorna medan du lyssnar.</em></p>
+			</div>
+
+			<section id="alfra-yt-quiz">
+				<div class="q" data-answer="b" data-key="q1">
+					<h3>1) Vad gör Maria när Anna frågar henne?</h3>
+					<div class="opts">
+						<label><input type="radio" name="q1" value="a"><span>Hon bakar bröd.</span></label>
+						<label><input type="radio" name="q1" value="b"><span>Hon bläddrar i en kokbok.</span></label>
+						<label><input type="radio" name="q1" value="c"><span>Hon äter bröd.</span></label>
+						<label><input type="radio" name="q1" value="d"><span>Hon handlar ingredienser.</span></label>
+					</div>
+					<div class="feedback"></div>
+				</div>
+
+				<div class="q" data-answer="b" data-key="q2">
+					<h3>2) Vad hittade Maria i kokboken?</h3>
+					<div class="opts">
+						<label><input type="radio" name="q2" value="a"><span>Ett recept på soppa.</span></label>
+						<label><input type="radio" name="q2" value="b"><span>Ett recept på bröd.</span></label>
+						<label><input type="radio" name="q2" value="c"><span>Ett recept på kakor.</span></label>
+						<label><input type="radio" name="q2" value="d"><span>Ett recept på pizza.</span></label>
+					</div>
+					<div class="feedback"></div>
+				</div>
+
+				<div class="actions">
+					<button class="btn" id="submitBtn" type="button">Visa resultat</button>
+					<button class="btn btn--ghost" id="resetBtn" type="button">Rensa</button>
+				</div>
+				<div id="resultBox"></div>
+			</section>
+		</div>
+	</div>
+
+	<div class="alfra-modal" id="alfra-result-modal">
+		<div class="alfra-modal__backdrop" data-close-modal></div>
+		<div class="alfra-modal__dialog">
+			<button class="alfra-modal__close" data-close-modal type="button">×</button>
+			<header class="alfra-modal__header">
+				<h2 class="alfra-modal__title">
+          Din förståelse för videon
+          <small class="alfra-modal__progress" id="alfra-modal-progress">(0/0)</small>
+        </h2>
+				<p id="alfra-modal-motivation" class="alfra-modal__motivation"></p>
+			</header>
+			<div class="alfra-modal__body">
+				<p class="alfra-modal__stats" id="alfra-modal-stats"></p>
+				<p class="alfra-modal__note">Vill du träna mer direkt?</p>
+			</div>
+			<footer class="alfra-modal__footer">
+        <a class="alfra-btn alfra-btn--primary" href="https://alfrasvenska.se/alla-yt-quiz" id="alfra-modal-moretests">Fler tester →</a>
+				<a class="alfra-btn alfra-btn--ghost" href="https://alfrasvenska.se/produkter" id="alfra-modal-cta">Rekommenderade kurser →</a>
+      </footer>
+		</div>
+	</div>
+</div>
+
+<script>
+  const page = document.getElementById("alfra-yt-page");
+  const questions = [...page.querySelectorAll(".q")];
+  const submitBtn = document.getElementById("submitBtn");
+  const resetBtn = document.getElementById("resetBtn");
+  const resultBox = document.getElementById("resultBox");
+  const modal = document.getElementById("alfra-result-modal");
+  const modalProgress = document.getElementById("alfra-modal-progress");
+  const modalMotivation = document.getElementById("alfra-modal-motivation");
+  const modalStats = document.getElementById("alfra-modal-stats");
+
+  function clearStyles(q) {
+    q.querySelectorAll("label").forEach(label => {
+      label.classList.remove("correct", "wrong");
+    });
+    q.querySelector(".feedback").innerHTML = "";
+  }
+
+  submitBtn.addEventListener("click", () => {
+    let score = 0;
+
+    questions.forEach(q => {
+      clearStyles(q);
+      const correct = q.dataset.answer;
+      const picked = q.querySelector('input[type="radio"]:checked');
+      const labels = q.querySelectorAll("label");
+      let correctText = "";
+
+      labels.forEach(label => {
+        const input = label.querySelector("input");
+        const text = label.querySelector("span")?.textContent || "";
+        if (input.value === correct) {
+          correctText = text;
+        }
+        if (input.value === correct) {
+          label.classList.add("correct");
+        }
+        if (picked && input.value === picked.value && picked.value !== correct) {
+          label.classList.add("wrong");
+        }
+      });
+
+      const feedback = q.querySelector(".feedback");
+      if (picked) {
+        if (picked.value === correct) {
+          score++;
+          feedback.innerHTML = `<span class="ans-correct">Rätt svar.</span>`;
+        } else {
+          feedback.innerHTML = `<span class="ans-wrong">Fel svar.</span> Rätt svar är: <strong>${correctText}</strong>`;
+        }
+      } else {
+        feedback.innerHTML = `Du valde inget svar. Rätt svar är: <strong>${correctText}</strong>`;
+      }
+    });
+
+    const total = questions.length;
+    const percent = Math.round((score / total) * 100);
+
+    let motivation = "";
+    if (percent >= 80) {
+      motivation = "Jättebra jobbat! Du förstod videon väldigt bra.";
+    } else if (percent >= 50) {
+      motivation = "Bra jobbat! Du har förstått mycket, men kan träna lite mer.";
+    } else {
+      motivation = "Fortsätt träna. Titta gärna på videon en gång till och försök igen.";
+    }
+
+    resultBox.classList.add("show");
+    resultBox.innerHTML = `
+      <h2>Resultat: <span>${score}/${total}</span></h2>
+      <p class="motivation">${motivation}</p>
+      <div class="r-actions">
+        <a class="r-btn r-btn--primary" href="${page.dataset.moretests}">Fler tester →</a>
+        <a class="r-btn r-btn--ghost" href="${page.dataset.cta}">Rekommenderade kurser →</a>
+      </div>
+    `;
+
+    modalProgress.textContent = `(${score}/${total})`;
+    modalMotivation.textContent = motivation;
+    modalStats.textContent = `Du fick ${score} av ${total} rätt.`;
+    modal.classList.add("show");
+  });
+
+  resetBtn.addEventListener("click", () => {
+    questions.forEach(q => {
+      q.querySelectorAll('input[type="radio"]').forEach(i => i.checked = false);
+      clearStyles(q);
+    });
+    resultBox.classList.remove("show");
+    resultBox.innerHTML = "";
+  });
+
+  document.querySelectorAll("[data-close-modal]").forEach(el => {
+    el.addEventListener("click", () => modal.classList.remove("show"));
+  });
+</script>
+
+</body>
+</html>
