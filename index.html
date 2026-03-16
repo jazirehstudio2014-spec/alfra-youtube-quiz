@@ -1,13 +1,4 @@
-<!DOCTYPE html>
-<html lang="sv">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Alfra YouTube Quiz</title>
-</head>
-<body>
-
-<div class="yt-test" data-cta="https://alfrasvenska.se/produkter" data-moretests="https://alfrasvenska.se/alla-yt-quiz" id="alfra-yt-page">
+<div data-cta="https://alfrasvenska.se/produkter" data-pdf="https://alfrasvenska.se/produkter/podcast-ep1-pdf" id="alfra-ep1-page">
 	<style>
 		:root {
 			--brand: #E65652;
@@ -15,88 +6,101 @@
 			--muted: #6b7280;
 			--panel-bg: #F4EEE9;
 			--opt-bg: #EFE8E2;
-			--correct: #2e7d32;
-			--wrong: #b91c1c;
 		}
 		
-		#alfra-yt-page .wrap {
+		#alfra-ep1-page .wrap {
 			max-width: 1000px;
 			margin: 24px auto;
-			padding: 16px;
+			padding: 16px
 		}
 		
-		#alfra-yt-page .panel {
+		#alfra-ep1-page .panel {
 			background: var(--panel-bg);
 			border: 1px solid #eadfd5;
 			border-radius: 18px;
 			box-shadow: 0 6px 22px rgba(0, 0, 0, .06);
-			padding: 18px;
+			padding: 18px
 		}
 		
-		#alfra-yt-page h1 {
-			margin: 0 0 8px;
+		#alfra-ep1-page h1 {
+			margin: 0 0 8px
 		}
 		
-		#alfra-yt-page h5 {
-			margin: 0 0 .5rem;
-			font-weight: 600;
-			color: var(--ink);
-		}
-		
-		#alfra-yt-page .meta {
+		#alfra-ep1-page .meta {
 			display: flex;
 			gap: 8px;
 			flex-wrap: wrap;
-			margin: .25rem 0 1rem;
+			margin: .25rem 0 1rem
 		}
 		
-		#alfra-yt-page .chip {
+		#alfra-ep1-page .chip {
 			display: inline-block;
 			padding: .25rem .55rem;
 			border-radius: 999px;
 			background: #fff;
 			border: 1px solid #e7ddd4;
 			font-size: .85rem;
-			color: #444;
+			color: #444
+		}
+		/* iframe همیشه قابل‌دیدن باشد (وب‌ویوها) */
+		
+		#alfra-ep1-page .player {
+			margin: .5rem 0 1rem
 		}
 		
-		#alfra-yt-page .player-wrap {
-			position: static;
-			z-index: auto;
-			background: var(--panel-bg);
-			border-bottom: 1px solid #eadfd5;
-			margin: 0 0 1rem;
-			padding-bottom: 1rem;
-		}
-		
-		#alfra-yt-page .player iframe {
+		#alfra-ep1-page .player iframe {
+			display: block!important;
 			width: 100%;
 			border: 0;
 			border-radius: 12px;
 			height: 260px;
-			max-height: 60vh;
+			visibility: visible!important;
+			opacity: 1!important;
+		}
+		/* قفل پلی‌لیست Castbox (همون ماسک) */
+		
+		#alfra-ep1-page .alfra-castbox .player {
+			position: relative;
+			overflow: hidden;
+			border-radius: 12px;
+			background: #fff;
+			box-shadow: 0 6px 18px rgba(0, 0, 0, .08)
 		}
 		
-		#alfra-yt-page .q {
-			background: var(--panel-bg);
+		#alfra-ep1-page .alfra-castbox .player .cb-mask {
+			position: absolute;
+			left: 0;
+			right: 0;
+			bottom: 0;
+			height: 56px;
+			background: #fff;
+			z-index: 2;
+			pointer-events: auto;
+			touch-action: none;
+			user-select: none;
+		}
+		/* Quiz */
+		
+		#alfra-ep1-page .q {
+			background: #F4EEE9;
 			border: 1px solid #eee;
 			border-radius: 14px;
 			padding: 12px;
-			margin: 10px 0;
+			margin: 10px 0
 		}
 		
-		#alfra-yt-page .q h3 {
+		#alfra-ep1-page .q h3 {
 			margin: .2rem 0 .6rem;
-			font-size: 1.02rem;
-			color: var(--ink);
+			font-size: 1.02rem
 		}
 		
-		#alfra-yt-page .opts {
+		#alfra-ep1-page .opts {
 			display: grid;
-			gap: .35rem;
+			grid-template-columns: 1fr;
+			gap: .35rem
 		}
 		
-		#alfra-yt-page .opts label {
+		#alfra-ep1-page .opts label {
 			display: flex;
 			align-items: flex-start;
 			gap: .5rem;
@@ -104,54 +108,22 @@
 			border: 1px solid #e7ddd4;
 			border-radius: 12px;
 			padding: .55rem .7rem;
-			cursor: pointer;
+			cursor: pointer
 		}
 		
-		#alfra-yt-page .opts input[type=radio] {
+		#alfra-ep1-page .opts input[type=radio] {
 			margin-top: .2rem;
-			accent-color: var(--brand);
+			accent-color: var(--brand)
 		}
 		
-		#alfra-yt-page .opts label.correct {
-			border-color: var(--correct);
-			background: rgba(46, 125, 50, .08);
-			color: var(--correct);
-			font-weight: 600;
-		}
-		
-		#alfra-yt-page .opts label.wrong {
-			border-color: var(--wrong);
-			background: rgba(185, 28, 28, .08);
-			color: var(--wrong);
-			font-weight: 600;
-		}
-		
-		#alfra-yt-page .feedback {
-			font-size: .9rem;
-			line-height: 1.4;
-			margin-top: .6rem;
-			color: var(--muted);
-			font-weight: 500;
-		}
-		
-		#alfra-yt-page .feedback .ans-correct {
-			color: var(--correct);
-			font-weight: 700;
-		}
-		
-		#alfra-yt-page .feedback .ans-wrong {
-			color: var(--wrong);
-			font-weight: 700;
-		}
-		
-		#alfra-yt-page .actions {
+		#alfra-ep1-page .actions {
 			margin-top: 12px;
 			display: flex;
 			gap: .6rem;
-			flex-wrap: wrap;
+			flex-wrap: wrap
 		}
 		
-		#alfra-yt-page .btn {
+		#alfra-ep1-page .btn {
 			display: inline-block;
 			padding: .9rem 1.1rem;
 			border-radius: 14px;
@@ -160,292 +132,724 @@
 			color: #fff;
 			text-decoration: none;
 			font-weight: 700;
-			cursor: pointer;
+			cursor: pointer
 		}
 		
-		#alfra-yt-page .btn--ghost {
+		#alfra-ep1-page .btn--ghost {
 			background: #fff;
-			color: var(--brand);
+			color: var(--brand)
 		}
 		
-		#alfra-yt-page #resultBox {
+		#alfra-ep1-page .muted {
+			color: var(--muted)
+		}
+		/* Result box */
+		
+		#alfra-ep1-page #resultBox {
 			display: none;
 			margin-top: 18px;
 			padding: 16px;
 			border-radius: 16px;
 			background: #fff;
 			border: 1px solid #eee;
-			box-shadow: 0 6px 16px rgba(0, 0, 0, .05);
+			box-shadow: 0 6px 16px rgba(0, 0, 0, .05)
 		}
 		
-		#alfra-yt-page #resultBox.show {
-			display: block;
+		#alfra-ep1-page #resultBox.show {
+			display: block
 		}
 		
-		#alfra-yt-page #resultBox h2 span {
-			color: var(--brand);
+		#alfra-ep1-page #resultBox h2 {
+			margin: 0 0 8px;
+			font-size: 22px
 		}
 		
-		#alfra-yt-page #resultBox .motivation {
-			margin: .25rem 0 .5rem;
-			font-weight: 600;
-			color: var(--ink);
+		#alfra-ep1-page #resultBox .band {
+			font-weight: 800
 		}
 		
-		#alfra-yt-page #resultBox .r-actions {
+		#alfra-ep1-page #resultBox .advice {
+			margin: .5rem 0
+		}
+		
+		#alfra-ep1-page #resultBox .extra {
+			margin: .6rem 0 .2rem
+		}
+		
+		#alfra-ep1-page #resultBox .r-actions {
 			display: flex;
 			gap: .6rem;
 			flex-wrap: wrap;
-			margin-top: .9rem;
+			margin-top: .6rem
 		}
 		
-		#alfra-yt-page .r-btn {
+		#alfra-ep1-page #resultBox .r-btn {
 			display: inline-block;
 			padding: .7rem .9rem;
 			border-radius: 12px;
 			font-weight: 700;
 			text-decoration: none;
-			border: 1px solid var(--brand);
+			border: 1px solid var(--brand)
 		}
 		
-		#alfra-yt-page .r-btn--ghost {
-			background: #fff;
-			color: var(--brand);
-		}
-		
-		#alfra-yt-page .r-btn--primary {
+		#alfra-ep1-page #resultBox .r-btn--primary {
 			background: var(--brand);
-			color: #fff;
+			color: #fff
+		}
+		
+		#alfra-ep1-page #resultBox .r-btn--ghost {
+			background: #fff;
+			color: var(--brand)
+		}
+		/* Modal */
+		
+		#alfra-ep1-page .alfra-modal {
+			position: fixed;
+			inset: 0;
+			display: none;
+			z-index: 9999
+		}
+		
+		#alfra-ep1-page .alfra-modal[aria-hidden="false"] {
+			display: block
+		}
+		
+		#alfra-ep1-page .alfra-modal__backdrop {
+			position: absolute;
+			inset: 0;
+			background: rgba(0, 0, 0, .28);
+			backdrop-filter: blur(6px)
+		}
+		
+		#alfra-ep1-page .alfra-modal__dialog {
+			position: relative;
+			margin: 6vh auto 0 auto;
+			max-width: 640px;
+			width: 92%;
+			background: #fff;
+			border-radius: 22px;
+			box-shadow: 0 10px 40px rgba(0, 0, 0, .25);
+			padding: 22px 20px 18px
+		}
+		
+		#alfra-ep1-page .alfra-modal__title {
+			font-size: 24px;
+			line-height: 1.2;
+			margin: 0 0 6px
+		}
+		
+		#alfra-ep1-page .alfra-modal__title span {
+			color: var(--brand)
+		}
+		
+		#alfra-ep1-page .alfra-modal__progress {
+			font-size: .65em;
+			color: var(--muted);
+			font-weight: 700
+		}
+		
+		#alfra-ep1-page .alfra-modal__band {
+			margin: .25rem 0 0;
+			font-weight: 800;
+			min-height: 1em
+		}
+		
+		#alfra-ep1-page .alfra-modal__note {
+			color: var(--muted);
+			font-size: .95rem;
+			margin: .6rem 0 0
+		}
+		
+		#alfra-ep1-page .alfra-modal__footer {
+			display: flex;
+			gap: .6rem;
+			flex-wrap: wrap;
+			margin-top: 1rem
+		}
+		
+		#alfra-ep1-page .alfra-btn {
+			display: inline-block;
+			padding: .85rem 1rem;
+			border-radius: 14px;
+			font-weight: 700;
+			text-decoration: none;
+			border: 1px solid var(--brand)
+		}
+		
+		#alfra-ep1-page .alfra-btn--primary {
+			background: var(--brand);
+			color: #fff
+		}
+		
+		#alfra-ep1-page .alfra-btn--ghost {
+			background: #fff;
+			color: var(--brand)
+		}
+		
+		#alfra-ep1-page .alfra-modal__close {
+			position: absolute;
+			top: 10px;
+			right: 12px;
+			width: 36px;
+			height: 36px;
+			border-radius: 10px;
+			border: 0;
+			cursor: pointer;
+			font-size: 24px;
+			line-height: 1;
+			background: #f5f5f5
+		}
+		
+		@media (min-width:768px) {
+			#alfra-ep1-page .alfra-modal__title {
+				font-size: 28px
+			}
+		}
+		/* ریسپانسیو یکپارچه (عین نمونه) */
+		
+		@media (max-width:1200px) {
+			#alfra-ep1-page .alfra-castbox .player iframe {
+				height: 220px!important
+			}
+			#alfra-ep1-page .alfra-castbox .player .cb-mask {
+				height: 60px!important
+			}
+		}
+		
+		@media (max-width:768px) {
+			#alfra-ep1-page .alfra-castbox .player iframe {
+				height: 200px!important
+			}
+			#alfra-ep1-page .alfra-castbox .player .cb-mask {
+				height: 48px!important
+			}
+		}
+		
+		@media (max-width:480px) {
+			#alfra-ep1-page .alfra-castbox .player iframe {
+				height: 200px!important
+			}
+			#alfra-ep1-page .alfra-castbox .player .cb-mask {
+				height: 46px!important
+			}
+		}
+		
+		@media (max-width:360px) {
+			#alfra-ep1-page .alfra-castbox .player {
+				display: block!important
+			}
+			#alfra-ep1-page .alfra-castbox .player iframe {
+				height: 170px!important
+			}
+			#alfra-ep1-page .alfra-castbox .player .cb-mask {
+				height: 40px!important
+			}
 		}
 
-    .alfra-modal {
-      position: fixed;
-      inset: 0;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 9999;
-    }
-
-    .alfra-modal.show {
-      display: flex;
-    }
-
-    .alfra-modal__backdrop {
-      position: absolute;
-      inset: 0;
-      background: rgba(0,0,0,.45);
-    }
-
-    .alfra-modal__dialog {
-      position: relative;
-      background: #fff;
-      width: min(92vw, 560px);
-      border-radius: 18px;
-      padding: 20px;
-      z-index: 2;
-      box-shadow: 0 20px 50px rgba(0,0,0,.2);
-    }
-
-    .alfra-modal__close {
-      position: absolute;
-      top: 10px;
-      right: 12px;
-      border: 0;
-      background: transparent;
-      font-size: 28px;
-      cursor: pointer;
-    }
-
-    .alfra-btn {
-      display: inline-block;
-      padding: .8rem 1rem;
-      border-radius: 12px;
-      text-decoration: none;
-      font-weight: 700;
-      border: 1px solid var(--brand);
-    }
-
-    .alfra-btn--primary {
-      background: var(--brand);
-      color: #fff;
-    }
-
-    .alfra-btn--ghost {
-      background: #fff;
-      color: var(--brand);
-    }
-
-    .alfra-modal__footer {
-      display: flex;
-      gap: .75rem;
-      flex-wrap: wrap;
-      margin-top: 1rem;
-    }
 	</style>
-
 	<div class="wrap">
-		<div class="panel" lang="sv">
-			<div class="player-wrap">
-				<h1 style="display:none;">Lär dig svenska genom video – Hörförståelse och quiz (gratis)</h1>
-				<h5>Hur man bakar bröd – Anna &amp; Maria</h5>
+		<div class="panel" id="alfra-podcast-ep1" lang="sv">
+			<!-- هِدِر مخفی دقیقا طبق نمونه -->
+
+			<h1 style="display:none;">Lär dig svenska med poddar – förbättra din svenska varje dag!(gratis)</h1>
+
+			<h1><span style="color:#E65652">Anlända till Sverige</span></h1>
+			<div class="meta"><span class="chip">Nivå: B1 / B1+ / B2</span>
+				<span class="chip">Språkstil: vardaglig</span></div>
+			<!-- Castbox/Spotify/Apple دقیقا با همان ساختار -->
+			<div class="alfra-castbox" style="max-width:760px;margin:16px auto;font-family:'Open Sans',system-ui,Arial,sans-serif;color:#222">
+
+				<p><em>Lyssna på podden och testa hur mycket du förstår!</em></p>
+				<!-- Castbox player (قفل پلی‌لیست با ماسک) -->
 				<div class="player">
-          <iframe src="https://www.youtube.com/embed/vVxuc29vq5Y?rel=0&amp;modestbranding=1&amp;playsinline=1" title="Hur man bakar bröd – Anna &amp; Maria" allowfullscreen></iframe>
-        </div>
-				<p><em>Titta på videon och svara på frågorna medan du lyssnar.</em></p>
+					<iframe src="https://castbox.fm/app/castbox/player/id6780381/id855811589?v=8.22.11&amp;autoplay=1" title="Castbox player" frameborder="0" width="100%" height="260" scrolling="no" style="display:block;width:100%;border-radius:12px"></iframe>
+					<div class="cb-mask"></div>
+				</div>
+				<!-- CTA buttons: Spotify + Apple Podcasts + Castbox -->
+				<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px"><a href="https://open.spotify.com/episode/1ZOTZz4Rcl5wfSvwm243Nz" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:#fff;color:#E65652;border:1px solid #E65652;text-decoration:none;font:700 14px/1 'Open Sans',system-ui,Arial;" target="_blank"> Öppna i Spotify </a>
+					<a href="https://podcasts.apple.com/us/podcast/avsnitt-1-att-vara-invandrare-i-sverige-lär-dig-svenska/id1850151271?i=1000734619506" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:#fff;color:#E65652;border:1px solid #E65652;text-decoration:none;font:700 14px/1 'Open Sans',system-ui,Arial;" target="_blank"> Öppna i Apple Podcasts </a>
+					<a href="https://castbox.fm/app/castbox/player/id6780381/id855811589?v=8.22.11" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:#fff;color:#E65652;border:1px solid #E65652;text-decoration:none;font:700 14px/1 'Open Sans',system-ui,Arial;" target="_blank"> Öppna i Castbox </a></div>
 			</div>
-
-			<section id="alfra-yt-quiz">
+			<!-- Quiz: همان ساختار استاندارد با id ختم‌شونده به -test -->
+			<section data-cta="https://alfrasvenska.se/produkter" data-pdf="https://alfrasvenska.se/produkter/podcast-ep1-pdf" id="alfra-ep1-test">
+				<!-- اینجا همان 30 سؤال قبلی EP1 است؛ بدون تغییر محتوایی -->
+				<!-- 1 -->
 				<div class="q" data-answer="b" data-key="q1">
-					<h3>1) Vad gör Maria när Anna frågar henne?</h3>
-					<div class="opts">
-						<label><input type="radio" name="q1" value="a"><span>Hon bakar bröd.</span></label>
-						<label><input type="radio" name="q1" value="b"><span>Hon bläddrar i en kokbok.</span></label>
-						<label><input type="radio" name="q1" value="c"><span>Hon äter bröd.</span></label>
-						<label><input type="radio" name="q1" value="d"><span>Hon handlar ingredienser.</span></label>
-					</div>
-					<div class="feedback"></div>
-				</div>
 
-				<div class="q" data-answer="b" data-key="q2">
-					<h3>2) Vad hittade Maria i kokboken?</h3>
+					<h3>1) Vem handlar texterna i podden om?</h3>
 					<div class="opts">
-						<label><input type="radio" name="q2" value="a"><span>Ett recept på soppa.</span></label>
-						<label><input type="radio" name="q2" value="b"><span>Ett recept på bröd.</span></label>
-						<label><input type="radio" name="q2" value="c"><span>Ett recept på kakor.</span></label>
-						<label><input type="radio" name="q2" value="d"><span>Ett recept på pizza.</span></label>
+						<label>
+							<input type="radio" name="q1" value="a"><span>En kvinna från Spanien</span></label>
+						<label>
+							<input type="radio" name="q1" value="b"><span>En man från Iran</span></label>
+						<label>
+							<input type="radio" name="q1" value="c"><span>En familj från Irak</span></label>
+						<label>
+							<input type="radio" name="q1" value="d"><span>En svensk student</span></label>
 					</div>
-					<div class="feedback"></div>
 				</div>
+				<!-- 2 -->
+				<div class="q" data-answer="c" data-key="q2">
 
+					<h3>2) Var anländer Ali när han kommer till Sverige?</h3>
+					<div class="opts">
+						<label>
+							<input type="radio" name="q2" value="a"><span>Malmö</span></label>
+						<label>
+							<input type="radio" name="q2" value="b"><span>Göteborg</span></label>
+						<label>
+							<input type="radio" name="q2" value="c"><span>Arlanda</span></label>
+						<label>
+							<input type="radio" name="q2" value="d"><span>Uppsala</span></label>
+					</div>
+				</div>
+				<!-- 3 -->
+				<div class="q" data-answer="b" data-key="q3">
+
+					<h3>3) Vad nämns som en första förvirring för Ali?</h3>
+					<div class="opts">
+						<label>
+							<input type="radio" name="q3" value="a"><span>Att köpa busskort</span></label>
+						<label>
+							<input type="radio" name="q3" value="b"><span>Att förstå ordet "personbevis"</span></label>
+						<label>
+							<input type="radio" name="q3" value="c"><span>Att hitta en lägenhet</span></label>
+						<label>
+							<input type="radio" name="q3" value="d"><span>Att använda Swish</span></label>
+					</div>
+				</div>
+				<!-- 4 -->
+				<div class="q" data-answer="b" data-key="q4">
+
+					<h3>4) Vad är Alis första jobb i Sverige?</h3>
+					<div class="opts">
+						<label>
+							<input type="radio" name="q4" value="a"><span>Kock</span></label>
+						<label>
+							<input type="radio" name="q4" value="b"><span>Städare</span></label>
+						<label>
+							<input type="radio" name="q4" value="c"><span>Lärare</span></label>
+						<label>
+							<input type="radio" name="q4" value="d"><span>Snickare</span></label>
+					</div>
+				</div>
+				<!-- 5 -->
+				<div class="q" data-answer="c" data-key="q5">
+
+					<h3>5) Vilka ord lär han sig på jobbet?</h3>
+					<div class="opts">
+						<label>
+							<input type="radio" name="q5" value="a"><span>Kaffe och bulle</span></label>
+						<label>
+							<input type="radio" name="q5" value="b"><span>Schema och lakan</span></label>
+						<label>
+							<input type="radio" name="q5" value="c"><span>Semester och pension</span></label>
+						<label>
+							<input type="radio" name="q5" value="d"><span>Väder och vind</span></label>
+					</div>
+				</div>
+				<!-- 6 -->
+				<div class="q" data-answer="a" data-key="q6">
+
+					<h3>6) Vad är ett vanligt ämne i Alis reflektioner?</h3>
+					<div class="opts">
+						<label>
+							<input type="radio" name="q6" value="a"><span>Svensk kultur och ensamhet</span></label>
+						<label>
+							<input type="radio" name="q6" value="b"><span>Politik</span></label>
+						<label>
+							<input type="radio" name="q6" value="c"><span>Sport</span></label>
+						<label>
+							<input type="radio" name="q6" value="d"><span>Musik</span></label>
+					</div>
+				</div>
+				<!-- 7 -->
+				<div class="q" data-answer="c" data-key="q7">
+
+					<h3>7) Vad köper Ali av misstag i affären?</h3>
+					<div class="opts">
+						<label>
+							<input type="radio" name="q7" value="a"><span>Fil och ost</span></label>
+						<label>
+							<input type="radio" name="q7" value="b"><span>Yoghurt</span></label>
+						<label>
+							<input type="radio" name="q7" value="c"><span>Filmjölk istället för mjölk</span></label>
+						<label>
+							<input type="radio" name="q7" value="d"><span>Grädde</span></label>
+					</div>
+				</div>
+				<!-- 8 -->
+				<div class="q" data-answer="d" data-key="q8">
+
+					<h3>8) Hur reagerar svenskar ofta när Ali säger “hej”?</h3>
+					<div class="opts">
+						<label>
+							<input type="radio" name="q8" value="a"><span>De skrattar</span></label>
+						<label>
+							<input type="radio" name="q8" value="b"><span>De svarar direkt</span></label>
+						<label>
+							<input type="radio" name="q8" value="c"><span>De blir arga</span></label>
+						<label>
+							<input type="radio" name="q8" value="d"><span>De säger inget</span></label>
+					</div>
+				</div>
+				<!-- 9 -->
+				<div class="q" data-answer="b" data-key="q9">
+
+					<h3>9) Vad förklarar “källan” som orsaken till tystnaden?</h3>
+					<div class="opts">
+						<label>
+							<input type="radio" name="q9" value="a"><span>Ovänlighet</span></label>
+						<label>
+							<input type="radio" name="q9" value="b"><span>Respekt för personligt utrymme</span></label>
+						<label>
+							<input type="radio" name="q9" value="c"><span>Rädsla</span></label>
+						<label>
+							<input type="radio" name="q9" value="d"><span>Okunskap</span></label>
+					</div>
+				</div>
+				<!-- 10 -->
+				<div class="q" data-answer="a" data-key="q10">
+
+					<h3>10) Vad föreslås som ett sätt att bryta isen?</h3>
+					<div class="opts">
+						<label>
+							<input type="radio" name="q10" value="a"><span>Att prata om vädret</span></label>
+						<label>
+							<input type="radio" name="q10" value="b"><span>Att sjunga</span></label>
+						<label>
+							<input type="radio" name="q10" value="c"><span>Att ställa många frågor</span></label>
+						<label>
+							<input type="radio" name="q10" value="d"><span>Att vara tyst</span></label>
+					</div>
+				</div>
+				<!-- 11 -->
+				<div class="q" data-answer="b" data-key="q11">
+
+					<h3>11) Vad betyder uttrycket “att knäcka den sociala koden”?</h3>
+					<div class="opts">
+						<label>
+							<input type="radio" name="q11" value="a"><span>Att lära sig svenska ord</span></label>
+						<label>
+							<input type="radio" name="q11" value="b"><span>Att förstå hur man beter sig i sociala situationer</span></label>
+						<label>
+							<input type="radio" name="q11" value="c"><span>Att plugga grammatik</span></label>
+						<label>
+							<input type="radio" name="q11" value="d"><span>Att skriva kod</span></label>
+					</div>
+				</div>
+				<!-- 12 -->
+				<div class="q" data-answer="c" data-key="q12">
+
+					<h3>12) Vad lär man sig på SFI enligt podden?</h3>
+					<div class="opts">
+						<label>
+							<input type="radio" name="q12" value="a"><span>Att laga mat</span></label>
+						<label>
+							<input type="radio" name="q12" value="b"><span>Att skriva akademiska texter</span></label>
+						<label>
+							<input type="radio" name="q12" value="c"><span>Att säga “Jag heter Ali, jag bor i Sverige.”</span></label>
+						<label>
+							<input type="radio" name="q12" value="d"><span>Att förstå svensk politik</span></label>
+					</div>
+				</div>
+				<!-- 13 -->
+				<div class="q" data-answer="c" data-key="q13">
+
+					<h3>13) Vad uppmuntrar kollegan Ali att göra?</h3>
+					<div class="opts">
+						<label>
+							<input type="radio" name="q13" value="a"><span>Att byta jobb</span></label>
+						<label>
+							<input type="radio" name="q13" value="b"><span>Att sluta</span></label>
+						<label>
+							<input type="radio" name="q13" value="c"><span>Att lära sig jobbet steg för steg</span></label>
+						<label>
+							<input type="radio" name="q13" value="d"><span>Att resa hem</span></label>
+					</div>
+				</div>
+				<!-- 14 -->
+				<div class="q" data-answer="b" data-key="q14">
+
+					<h3>14) Vad betyder “att få in en fot”?</h3>
+					<div class="opts">
+						<label>
+							<input type="radio" name="q14" value="a"><span>Att bli sjuk</span></label>
+						<label>
+							<input type="radio" name="q14" value="b"><span>Att få en chans att börja någonstans</span></label>
+						<label>
+							<input type="radio" name="q14" value="c"><span>Att vinna pengar</span></label>
+						<label>
+							<input type="radio" name="q14" value="d"><span>Att flytta</span></label>
+					</div>
+				</div>
+				<!-- 15 -->
+				<div class="q" data-answer="b" data-key="q15">
+
+					<h3>15) Vad beskriver Ali som svårt på kvällarna?</h3>
+					<div class="opts">
+						<label>
+							<input type="radio" name="q15" value="a"><span>Att laga mat</span></label>
+						<label>
+							<input type="radio" name="q15" value="b"><span>Tystnaden och ensamheten</span></label>
+						<label>
+							<input type="radio" name="q15" value="c"><span>Att läsa svenska</span></label>
+						<label>
+							<input type="radio" name="q15" value="d"><span>Att sova</span></label>
+					</div>
+				</div>
+				<!-- 16 -->
+				<div class="q" data-answer="b" data-key="q16">
+
+					<h3>16) Hur beskriver podden svensk vänskap?</h3>
+					<div class="opts">
+						<label>
+							<input type="radio" name="q16" value="a"><span>Snabb men ytlig</span></label>
+						<label>
+							<input type="radio" name="q16" value="b"><span>Långsam men stark</span></label>
+						<label>
+							<input type="radio" name="q16" value="c"><span>Kall och tråkig</span></label>
+						<label>
+							<input type="radio" name="q16" value="d"><span>Enkel</span></label>
+					</div>
+				</div>
+				<!-- 17 -->
+				<div class="q" data-answer="a" data-key="q17">
+
+					<h3>17) Hur börjar Alis första vänskap?</h3>
+					<div class="opts">
+						<label>
+							<input type="radio" name="q17" value="a"><span>Efter tre veckors tystnad på SFI</span></label>
+						<label>
+							<input type="radio" name="q17" value="b"><span>Genom ett gemensamt jobb</span></label>
+						<label>
+							<input type="radio" name="q17" value="c"><span>I en park</span></label>
+						<label>
+							<input type="radio" name="q17" value="d"><span>På bussen</span></label>
+					</div>
+				</div>
+				<!-- 18 -->
+				<div class="q" data-answer="b" data-key="q18">
+
+					<h3>18) Vilken fråga startar vänskapen?</h3>
+					<div class="opts">
+						<label>
+							<input type="radio" name="q18" value="a"><span>“Var kommer du ifrån?”</span></label>
+						<label>
+							<input type="radio" name="q18" value="b"><span>“Vill du ta en kaffe?”</span></label>
+						<label>
+							<input type="radio" name="q18" value="c"><span>“Vill du plugga ihop?”</span></label>
+						<label>
+							<input type="radio" name="q18" value="d"><span>“Hur mår du?”</span></label>
+					</div>
+				</div>
+				<!-- 19 -->
+				<div class="q" data-answer="c" data-key="q19">
+
+					<h3>19) Vad symboliserar fika i podden?</h3>
+					<div class="opts">
+						<label>
+							<input type="radio" name="q19" value="a"><span>Bara en paus</span></label>
+						<label>
+							<input type="radio" name="q19" value="b"><span>En dyr vana</span></label>
+						<label>
+							<input type="radio" name="q19" value="c"><span>En social bro mellan människor</span></label>
+						<label>
+							<input type="radio" name="q19" value="d"><span>En svensk regel</span></label>
+					</div>
+				</div>
+				<!-- 20 -->
+				<div class="q" data-answer="b" data-key="q20">
+
+					<h3>20) Vad betyder ordet “vinterdäpp”?</h3>
+					<div class="opts">
+						<label>
+							<input type="radio" name="q20" value="a"><span>Att vara trött på sommaren</span></label>
+						<label>
+							<input type="radio" name="q20" value="b"><span>Mörker och trötthet under vintern</span></label>
+						<label>
+							<input type="radio" name="q20" value="c"><span>En sorts dryck</span></label>
+						<label>
+							<input type="radio" name="q20" value="d"><span>Ett jobb</span></label>
+					</div>
+				</div>
+				<!-- 21 -->
+				<div class="q" data-answer="b" data-key="q21">
+
+					<h3>21) Vilka tips ges mot vinterdäpp?</h3>
+					<div class="opts">
+						<label>
+							<input type="radio" name="q21" value="a"><span>Dricka mer kaffe</span></label>
+						<label>
+							<input type="radio" name="q21" value="b"><span>Ta D-vitamin och gå ut mitt på dagen</span></label>
+						<label>
+							<input type="radio" name="q21" value="c"><span>Stanna hemma</span></label>
+						<label>
+							<input type="radio" name="q21" value="d"><span>Äta mer socker</span></label>
+					</div>
+				</div>
+				<!-- 22 -->
+				<div class="q" data-answer="a" data-key="q22">
+
+					<h3>22) Vilka regler gäller i hyreshuset enligt podden?</h3>
+					<div class="opts">
+						<label>
+							<input type="radio" name="q22" value="a"><span>Tyst efter kl. 22</span></label>
+						<label>
+							<input type="radio" name="q22" value="b"><span>Ingen får röka</span></label>
+						<label>
+							<input type="radio" name="q22" value="c"><span>Ingen får ha husdjur</span></label>
+						<label>
+							<input type="radio" name="q22" value="d"><span>Man får inte laga mat</span></label>
+					</div>
+				</div>
+				<!-- 23 -->
+				<div class="q" data-answer="b" data-key="q23">
+
+					<h3>23) Vad gör grannen som först klagade på ljud?</h3>
+					<div class="opts">
+						<label>
+							<input type="radio" name="q23" value="a"><span>Flyttar</span></label>
+						<label>
+							<input type="radio" name="q23" value="b"><span>Bjuder senare på kaffe</span></label>
+						<label>
+							<input type="radio" name="q23" value="c"><span>Ringer polisen</span></label>
+						<label>
+							<input type="radio" name="q23" value="d"><span>Blir arg</span></label>
+					</div>
+				</div>
+				<!-- 24 -->
+				<div class="q" data-answer="b" data-key="q24">
+
+					<h3>24) Vad visar det exemplet med grannen?</h3>
+					<div class="opts">
+						<label>
+							<input type="radio" name="q24" value="a"><span>Att svenskar inte gillar regler</span></label>
+						<label>
+							<input type="radio" name="q24" value="b"><span>Att det finns utrymme för kontakt</span></label>
+						<label>
+							<input type="radio" name="q24" value="c"><span>Att svenskar alltid klagar</span></label>
+						<label>
+							<input type="radio" name="q24" value="d"><span>Att regler inte fungerar</span></label>
+					</div>
+				</div>
+				<!-- 25 -->
+				<div class="q" data-answer="b" data-key="q25">
+
+					<h3>25) Vad menas med “vägar in”?</h3>
+					<div class="opts">
+						<label>
+							<input type="radio" name="q25" value="a"><span>Vägar till Stockholm</span></label>
+						<label>
+							<input type="radio" name="q25" value="b"><span>Möjligheter till arbete och relationer</span></label>
+						<label>
+							<input type="radio" name="q25" value="c"><span>Språkprov</span></label>
+						<label>
+							<input type="radio" name="q25" value="d"><span>Inköpslistor</span></label>
+					</div>
+				</div>
+				<!-- 26 -->
+				<div class="q" data-answer="d" data-key="q26">
+
+					<h3>26) Vad behöver man för att lyckas i Sverige enligt podden?</h3>
+					<div class="opts">
+						<label>
+							<input type="radio" name="q26" value="a"><span>Snabbhet</span></label>
+						<label>
+							<input type="radio" name="q26" value="b"><span>Humor</span></label>
+						<label>
+							<input type="radio" name="q26" value="c"><span>Tur</span></label>
+						<label>
+							<input type="radio" name="q26" value="d"><span>Tålamod</span></label>
+					</div>
+				</div>
+				<!-- 27 -->
+				<div class="q" data-answer="b" data-key="q27">
+
+					<h3>27) Vilka små gester nämns som viktiga?</h3>
+					<div class="opts">
+						<label>
+							<input type="radio" name="q27" value="a"><span>Att sjunga</span></label>
+						<label>
+							<input type="radio" name="q27" value="b"><span>Ett hej och en fika</span></label>
+						<label>
+							<input type="radio" name="q27" value="c"><span>Att ge presenter</span></label>
+						<label>
+							<input type="radio" name="q27" value="d"><span>Att prata högt</span></label>
+					</div>
+				</div>
+				<!-- 28 -->
+				<div class="q" data-answer="b" data-key="q28">
+
+					<h3>28) Vad diskuteras mot slutet av podden?</h3>
+					<div class="opts">
+						<label>
+							<input type="radio" name="q28" value="a"><span>Hur man får svenskt pass</span></label>
+						<label>
+							<input type="radio" name="q28" value="b"><span>Hur man behåller sin kultur samtidigt som man anpassar sig</span></label>
+						<label>
+							<input type="radio" name="q28" value="c"><span>Hur man hittar lägenhet</span></label>
+						<label>
+							<input type="radio" name="q28" value="d"><span>Hur man lagar svensk mat</span></label>
+					</div>
+				</div>
+				<!-- 29 -->
+				<div class="q" data-answer="b" data-key="q29">
+
+					<h3>29) Vad är den sista frågan i podden?</h3>
+					<div class="opts">
+						<label>
+							<input type="radio" name="q29" value="a"><span>“Hur lär man sig svenska snabbt?”</span></label>
+						<label>
+							<input type="radio" name="q29" value="b"><span>“Hur navigerar man balansen mellan två kulturer?”</span></label>
+						<label>
+							<input type="radio" name="q29" value="c"><span>“Vad är svensk kultur?”</span></label>
+						<label>
+							<input type="radio" name="q29" value="d"><span>“Hur hittar man jobb?”</span></label>
+					</div>
+				</div>
+				<!-- 30 -->
+				<div class="q" data-answer="c" data-key="q30">
+
+					<h3>30) Vad är syftet med podden enligt avslutningen?</h3>
+					<div class="opts">
+						<label>
+							<input type="radio" name="q30" value="a"><span>Att sälja kaffe</span></label>
+						<label>
+							<input type="radio" name="q30" value="b"><span>Att prata om politik</span></label>
+						<label>
+							<input type="radio" name="q30" value="c"><span>Att hjälpa lyssnare att lära sig svenska på ett djupare sätt</span></label>
+						<label>
+							<input type="radio" name="q30" value="d"><span>Att berätta roliga historier</span></label>
+					</div>
+				</div>
 				<div class="actions">
-					<button class="btn" id="submitBtn" type="button">Visa resultat</button>
+					<button class="btn" id="submitBtn">Visa resultat</button>
 					<button class="btn btn--ghost" id="resetBtn" type="button">Rensa</button>
 				</div>
 				<div id="resultBox"></div>
 			</section>
 		</div>
 	</div>
-
+	<!-- Minimal CTA Modal -->
 	<div class="alfra-modal" id="alfra-result-modal">
-		<div class="alfra-modal__backdrop" data-close-modal></div>
+		<div class="alfra-modal__backdrop" data-close-modal=""></div>
 		<div class="alfra-modal__dialog">
-			<button class="alfra-modal__close" data-close-modal type="button">×</button>
+			<button class="alfra-modal__close" data-close-modal="" type="button">×</button>
 			<header class="alfra-modal__header">
-				<h2 class="alfra-modal__title">
-          Din förståelse för videon
-          <small class="alfra-modal__progress" id="alfra-modal-progress">(0/0)</small>
-        </h2>
-				<p id="alfra-modal-motivation" class="alfra-modal__motivation"></p>
+
+				<h2 class="alfra-modal__title" id="alfra-modal-title">Din nivå: <span id="alfra-modal-level">B1</span>
+					<small class="alfra-modal__progress" id="alfra-modal-progress">(0/0)</small></h2>
+
+				<p id="alfra-modal-band" class="alfra-modal__band"></p>
 			</header>
 			<div class="alfra-modal__body">
-				<p class="alfra-modal__stats" id="alfra-modal-stats"></p>
-				<p class="alfra-modal__note">Vill du träna mer direkt?</p>
+
+				<p class="alfra-modal__note" id="alfra-modal-extra">Vill du öva mer och få hela manus med alla frågor och svar?
+					<br>Ladda ner PDF-filen här 👇</p>
 			</div>
-			<footer class="alfra-modal__footer">
-        <a class="alfra-btn alfra-btn--primary" href="https://alfrasvenska.se/alla-yt-quiz" id="alfra-modal-moretests">Fler tester →</a>
-				<a class="alfra-btn alfra-btn--ghost" href="https://alfrasvenska.se/produkter" id="alfra-modal-cta">Rekommenderade kurser →</a>
-      </footer>
+			<footer class="alfra-modal__footer"><a class="alfra-btn alfra-btn--primary" href="#" id="alfra-modal-pdf" rel="nofollow">Hämta PDF med rätta svar</a>
+				<a class="alfra-btn alfra-btn--ghost" href="/kurser" id="alfra-modal-cta">Rekommenderade kurser →</a></footer>
 		</div>
 	</div>
 </div>
-
-<script>
-  const page = document.getElementById("alfra-yt-page");
-  const questions = [...page.querySelectorAll(".q")];
-  const submitBtn = document.getElementById("submitBtn");
-  const resetBtn = document.getElementById("resetBtn");
-  const resultBox = document.getElementById("resultBox");
-  const modal = document.getElementById("alfra-result-modal");
-  const modalProgress = document.getElementById("alfra-modal-progress");
-  const modalMotivation = document.getElementById("alfra-modal-motivation");
-  const modalStats = document.getElementById("alfra-modal-stats");
-
-  function clearStyles(q) {
-    q.querySelectorAll("label").forEach(label => {
-      label.classList.remove("correct", "wrong");
-    });
-    q.querySelector(".feedback").innerHTML = "";
-  }
-
-  submitBtn.addEventListener("click", () => {
-    let score = 0;
-
-    questions.forEach(q => {
-      clearStyles(q);
-      const correct = q.dataset.answer;
-      const picked = q.querySelector('input[type="radio"]:checked');
-      const labels = q.querySelectorAll("label");
-      let correctText = "";
-
-      labels.forEach(label => {
-        const input = label.querySelector("input");
-        const text = label.querySelector("span")?.textContent || "";
-        if (input.value === correct) {
-          correctText = text;
-        }
-        if (input.value === correct) {
-          label.classList.add("correct");
-        }
-        if (picked && input.value === picked.value && picked.value !== correct) {
-          label.classList.add("wrong");
-        }
-      });
-
-      const feedback = q.querySelector(".feedback");
-      if (picked) {
-        if (picked.value === correct) {
-          score++;
-          feedback.innerHTML = `<span class="ans-correct">Rätt svar.</span>`;
-        } else {
-          feedback.innerHTML = `<span class="ans-wrong">Fel svar.</span> Rätt svar är: <strong>${correctText}</strong>`;
-        }
-      } else {
-        feedback.innerHTML = `Du valde inget svar. Rätt svar är: <strong>${correctText}</strong>`;
-      }
-    });
-
-    const total = questions.length;
-    const percent = Math.round((score / total) * 100);
-
-    let motivation = "";
-    if (percent >= 80) {
-      motivation = "Jättebra jobbat! Du förstod videon väldigt bra.";
-    } else if (percent >= 50) {
-      motivation = "Bra jobbat! Du har förstått mycket, men kan träna lite mer.";
-    } else {
-      motivation = "Fortsätt träna. Titta gärna på videon en gång till och försök igen.";
-    }
-
-    resultBox.classList.add("show");
-    resultBox.innerHTML = `
-      <h2>Resultat: <span>${score}/${total}</span></h2>
-      <p class="motivation">${motivation}</p>
-      <div class="r-actions">
-        <a class="r-btn r-btn--primary" href="${page.dataset.moretests}">Fler tester →</a>
-        <a class="r-btn r-btn--ghost" href="${page.dataset.cta}">Rekommenderade kurser →</a>
-      </div>
-    `;
-
-    modalProgress.textContent = `(${score}/${total})`;
-    modalMotivation.textContent = motivation;
-    modalStats.textContent = `Du fick ${score} av ${total} rätt.`;
-    modal.classList.add("show");
-  });
-
-  resetBtn.addEventListener("click", () => {
-    questions.forEach(q => {
-      q.querySelectorAll('input[type="radio"]').forEach(i => i.checked = false);
-      clearStyles(q);
-    });
-    resultBox.classList.remove("show");
-    resultBox.innerHTML = "";
-  });
-
-  document.querySelectorAll("[data-close-modal]").forEach(el => {
-    el.addEventListener("click", () => modal.classList.remove("show"));
-  });
-</script>
-
-</body>
-</html>
